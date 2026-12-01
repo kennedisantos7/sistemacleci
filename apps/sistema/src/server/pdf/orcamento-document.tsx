@@ -10,7 +10,7 @@ const EMPRESA = {
   fone: "(63) 99103-5968 ou (63) 99234-9085",
   email: "clecipersonaliza@gmail.com",
   endereco:
-    "Avenida Joaquim Aires, Qd 60 Lote 14, Setor Vila Nova, Porto Nacional - TO · CEP 77500-000",
+    "Rua Belmiro da Silva Prado, 1885, Nova Capital, Porto Nacional - TO · CEP 77501-388",
 };
 
 // Cláusulas do rodapé da planilha.
