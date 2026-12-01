@@ -24,7 +24,7 @@ export default function PrivacidadePage() {
           <h2>1. Quem somos</h2>
           <p>
             Este site é operado por <strong>CLECI PERSONALIZA LTDA</strong>, CNPJ
-            28.402.051/0001-69, com sede na Rua Belmiro da Silva Prado, Qd 20 Lt 02,
+            28.402.051/0001-69, com sede na Rua Belmiro da Silva Prado, 1885,
             Nova Capital, Porto Nacional – TO, CEP 77501-388 ("Cleci",
             "nós"). Somos os controladores dos dados pessoais tratados neste site e
             no nosso painel de vendedores e afiliados, nos termos da Lei Geral de
