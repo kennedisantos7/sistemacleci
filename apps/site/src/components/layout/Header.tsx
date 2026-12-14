@@ -46,6 +46,10 @@ const MEGA_MENU_CONTENT: Record<string, any[]> = {
     { name: "ALÇA FITA",             image: getImg(SACOLAS_CATALOG, "ALÇA FITA", "https://i.imgur.com/vmZe1ng.png"), link: "/sacolas?tipo=alca-fita" },
     { name: "KRAFT",                 image: getImg(SACOLAS_CATALOG, "KRAFT", "https://i.imgur.com/vmZe1ng.png"), link: "/sacolas?tipo=kraft" },
     { name: "TNT",                   image: getImg(SACOLAS_CATALOG, "TNT", "https://i.imgur.com/vmZe1ng.png"), link: "/sacolas?tipo=tnt" },
+    { name: "KRAFT BRANCA",          image: getImg(SACOLAS_CATALOG, "KRAFT", "https://i.imgur.com/vmZe1ng.png"), link: "/sacolas?tipo=kraft-branca" },
+    { name: "KRAFT NATURAL",         image: getImg(SACOLAS_CATALOG, "KRAFT", "https://i.imgur.com/vmZe1ng.png"), link: "/sacolas?tipo=kraft-natural" },
+    { name: "SOLAPA",                image: getImg(SACOLAS_CATALOG, "KRAFT", "https://i.imgur.com/vmZe1ng.png"), link: "/sacolas?tipo=solapa" },
+    { name: "SACOS KRAFT",           image: getImg(SACOLAS_CATALOG, "KRAFT", "https://i.imgur.com/vmZe1ng.png"), link: "/sacolas?tipo=sacos-kraft" },
   ],
   "TAPETES": [
     { name: "Ver Tudo",          isIcon: true,                                                                              link: "/tapetes",                    icon: LayoutGrid },
