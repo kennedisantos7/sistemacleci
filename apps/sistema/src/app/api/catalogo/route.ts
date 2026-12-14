@@ -33,8 +33,10 @@ function chaveValida(req: NextRequest): boolean {
 /** Endereço absoluto da foto; vídeo e vazio saem como null. */
 function fotoAbsoluta(url: unknown): string | null {
   if (typeof url !== "string" || !url.trim() || VIDEO.test(url)) return null;
-  const u = url.trim();
-  if (FOTO_DO_BANCO.test(u)) return `${env.SISTEMA_URL.replace(/\/$/, "")}${u}?f=jpg`;
+  const painel = env.SISTEMA_URL.replace(/\/$/, "");
+  // O banco guarda tanto "/media/x.webp" quanto o endereço completo do painel.
+  const u = url.trim().startsWith(`${painel}/media/`) ? url.trim().slice(painel.length) : url.trim();
+  if (FOTO_DO_BANCO.test(u)) return `${painel}${u}?f=jpg`;
   if (/^https:\/\//i.test(u)) return u;
   return null; // caminho relativo de arquivo estático antigo: não tem dono fora do site
 }
