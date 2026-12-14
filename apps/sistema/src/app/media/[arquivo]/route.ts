@@ -105,6 +105,38 @@ export async function GET(req: NextRequest, ctx: { params: Promise<{ arquivo: st
     });
   }
 
+  // JPG (?f=jpg) para o agente de WhatsApp: webp às vezes chega ao cliente
+  // como figurinha. Largura padrão 1280 (nítida no celular, ~150 KB).
+  if (req.nextUrl.searchParams.get("f") === "jpg" && REDIMENSIONAVEL.has(meta.contentType)) {
+    const w = Number(req.nextUrl.searchParams.get("w"));
+    const larguraJpg = LARGURAS.has(w) ? w : 1280;
+    const chave = `${meta.id}:${larguraJpg}:jpg`;
+    let jpg = JPGS.get(chave);
+    if (!jpg) {
+      const original = await prisma.media.findUnique({ where: { id: meta.id }, select: { bytes: true } });
+      if (!original) return new NextResponse(null, { status: 404 });
+      jpg = await sharp(Buffer.from(original.bytes))
+        .resize(larguraJpg, larguraJpg, { fit: "inside", withoutEnlargement: true })
+        .flatten({ background: "#ffffff" }) // PNG transparente não vira fundo preto
+        .jpeg({ quality: 82, mozjpeg: true })
+        .toBuffer();
+      if (JPGS.size >= MAX_JPGS) {
+        const maisAntiga = JPGS.keys().next().value;
+        if (maisAntiga) JPGS.delete(maisAntiga);
+      }
+      JPGS.set(chave, jpg);
+    }
+    return new NextResponse(jpg, {
+      headers: {
+        ...base,
+        "Content-Type": "image/jpeg",
+        "Content-Length": String(jpg.byteLength),
+        ETag: `"${meta.sha256}-jpg${larguraJpg}"`,
+        "Accept-Ranges": "none",
+      },
+    });
+  }
+
   // Miniatura (?w=160): listas, menu e busca do orçamento não precisam da foto
   // de 1600px. Só larguras fixas, para ninguém pedir 10.000 variações.
   const largura = Number(req.nextUrl.searchParams.get("w"));
@@ -145,6 +177,11 @@ const REDIMENSIONAVEL = new Set(["image/webp", "image/jpeg", "image/png", "image
 // redimensionaria de novo. Uma miniatura tem de 3 a 40 KB: 400 cabem em ~10 MB.
 const MINIATURAS = new Map<string, Buffer>();
 const MAX_MINIATURAS = 400;
+
+// JPG para o WhatsApp: bem maior que a miniatura (~150 KB), então guarda menos.
+// O agente costuma repetir as mesmas fotos dos produtos mais pedidos.
+const JPGS = new Map<string, Buffer>();
+const MAX_JPGS = 60;
 
 function guardarMiniatura(chave: string, bytes: Buffer) {
   if (MINIATURAS.size >= MAX_MINIATURAS) {

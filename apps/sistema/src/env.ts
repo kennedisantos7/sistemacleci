@@ -12,6 +12,8 @@ const envSchema = z.object({
   SITE_URL: z.string().url().default("http://localhost:3000"),
   SISTEMA_URL: z.string().url().default("http://localhost:3001"),
   INGEST_API_KEY: z.string().min(16).optional(),
+  // Catálogo para o agente de WhatsApp (GET /api/catalogo). Sem ela a rota recusa tudo.
+  CATALOGO_API_KEY: z.string().min(16).optional(),
   // Login com Google (OAuth). Opcional: sem as duas variáveis o provider não
   // é registrado e a tela de login mostra só o formulário de e-mail/senha.
   AUTH_GOOGLE_ID: z.string().optional(),
@@ -29,6 +31,7 @@ const raw = {
   SITE_URL: process.env.SITE_URL,
   SISTEMA_URL: process.env.SISTEMA_URL,
   INGEST_API_KEY: process.env.INGEST_API_KEY,
+  CATALOGO_API_KEY: process.env.CATALOGO_API_KEY,
   AUTH_GOOGLE_ID: process.env.AUTH_GOOGLE_ID,
   AUTH_GOOGLE_SECRET: process.env.AUTH_GOOGLE_SECRET,
 };
